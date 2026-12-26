@@ -1,3 +1,4 @@
+import { stampOf } from './clock';
 import type { Settings } from './sound/settings';
 import type { Event } from './sound/instrument';
 import type { ToSound } from './sound/worklet';
@@ -33,8 +34,8 @@ export class Engine {
   get loud() { if (!this.scope) return 0; const data = new Float32Array(256); this.scope.getFloatTimeDomainData(data); return data.reduce((most, value) => Math.max(most, Math.abs(value)), 0); }
 
   // The audio clock and the computer's, which this page and Discobot share.
-  timeAt(wall: number) { const context = this.context!, s = context.getOutputTimestamp(); return s.performanceTime && s.contextTime ? s.contextTime + (wall - performance.timeOrigin - s.performanceTime) / 1000 : context.currentTime + (wall - wallNow()) / 1000; }
-  wallAt(time: number) { const context = this.context!, s = context.getOutputTimestamp(); return s.performanceTime && s.contextTime ? performance.timeOrigin + s.performanceTime + (time - s.contextTime) * 1000 : wallNow() + (time - context.currentTime) * 1000; }
+  timeAt(wall: number) { const context = this.context!, s = stampOf(context); return s ? s.contextTime + (wall - performance.timeOrigin - s.performanceTime) / 1000 : context.currentTime + (wall - wallNow()) / 1000; }
+  wallAt(time: number) { const context = this.context!, s = stampOf(context); return s ? performance.timeOrigin + s.performanceTime + (time - s.contextTime) * 1000 : wallNow() + (time - context.currentTime) * 1000; }
 
   // Sends the sound of some parts away instead of to the speakers.
   stream(parts: number[], onBlock: (part: number, block: Block) => void) {
