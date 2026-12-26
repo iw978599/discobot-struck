@@ -32,6 +32,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.width == 'firefox' && 'firefox' || 'chromium' }}
+      # Without something to play on, Firefox never starts its sound.
+      - if: matrix.width == 'firefox'
+        run: sudo apt-get install -y pulseaudio && pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink
       - run: npm run test:browser -- --project=${{ matrix.width }}
       - if: always()
         uses: actions/upload-artifact@v4
