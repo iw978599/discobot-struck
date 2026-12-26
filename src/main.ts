@@ -144,4 +144,6 @@ if (framed) guest = join(engine, { get: () => settings, set: state => change(rea
 addEventListener('hashchange', () => { const linked = readLink(location.hash); if (linked) change(linked); });
 const draw = () => { requestAnimationFrame(draw); picture.draw(settings, Math.max(engine.loud, guest?.playing().length ? 0.2 : 0)); };
 draw();
+// For the browser tests.
+Object.assign(window, { struck: engine });
 document.documentElement.dataset.ready = 'true';

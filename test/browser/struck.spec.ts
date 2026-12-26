@@ -59,7 +59,8 @@ test('in Discobot it plays a lane on time, keeps its settings and sends a drum',
   await expect.poll(async () => (await seen()).ready?.name).toBe('Struck');
   await struck.getByRole('button', { name: 'Play Bass' }).click();
   await expect(struck.getByRole('button', { name: 'Play Bass' })).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(async () => (await seen()).blocks['synth:2'] ?? 0).toBeGreaterThan(5);
+  const sound = () => page.frames()[1].evaluate(() => { const e = (window as any).struck, c = e.context; return { state: c?.state, time: c?.currentTime, rate: c?.sampleRate, node: Boolean(e.node), taps: [...e.taps.keys()], says: document.querySelector('.status')?.textContent }; });
+  await expect.poll(async () => (await seen()).blocks['synth:2'] ?? 0).toBeGreaterThan(5).catch(async cause => { console.log('sound:', JSON.stringify(await sound()), 'seen:', JSON.stringify(await seen())); await page.waitForTimeout(1000); console.log('a second on:', JSON.stringify(await sound())); throw cause; });
   const wall = await page.evaluate(() => { const w = performance.timeOrigin + performance.now() + 700; (window as any).send({ type: 'notes', source: 'synth:2', events: [{ kind: 'note', id: 1, note: 60, velocity: 0.9, wall: w, durationMs: 300 }] }); return w; });
   await expect.poll(async () => (await seen()).loud['synth:2'] ?? 0).toBeGreaterThan(0.02);
   const heard = await seen();
