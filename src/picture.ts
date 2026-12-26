@@ -5,7 +5,7 @@ import type { Settings } from './sound/settings';
 // two shapes there is always something to draw.
 const EDGES: Array<(x: number) => [number, number]> = [
   () => [0.012, -0.012],
-  x => [0.16, x > 0.97 ? 0.16 : -0.16],
+  () => [0.16, -0.16],
   x => [0.11, -0.11 + 0.15 * Math.exp(-(((x - 0.5) / 0.2) ** 2))],
   () => [0.11, -0.11],
   x => { const u = Math.abs(x - 0.5) * 2, top = 0.62 * (1 - u ** 2.6) - 0.3; return [top, Math.max(-0.38, top - 0.1 - u ** 6 * 0.1)]; },

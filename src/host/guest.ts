@@ -47,6 +47,8 @@ export function join(engine: Engine, page: Page): Hosted {
     else if (data.type === 'notes' && Array.isArray(data.events)) notes(String(data.source), data.events);
     else if (data.type === 'notesStop' && engine.context) { const time = Number.isFinite(data.wall) ? engine.timeAt(data.wall - latency) : engine.now; if (data.source === null) for (let part = 1; part <= 5; part++) engine.hush(part, time); else { const part = partOf(String(data.source)); if (part) engine.hush(part, time); } }
   });
+  // A browser that would not start the sound by itself will for a press or a key.
+  for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, () => { if (engine.context && engine.context.state !== 'running') void engine.context.resume().catch(() => undefined); }, true);
   // The first word goes to whoever framed this page; nothing private is in it.
   parent.postMessage({ discobotGuest: 1, type: 'ready', name: 'Struck', features: ['transport', 'state', 'audio', 'notes'] }, '*');
   return {
