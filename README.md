@@ -12,8 +12,7 @@ breath sets them going at the place you touch.
 - **Take it away** as a WAV of one note, or as a link that opens the same object.
 - **In [Discobot](https://iw978599.github.io/discobot/)** it speaks the guest protocol: it plays the notes of any of the
   synth lanes, sends each lane's sound back to the mixer by itself, keeps its settings with each scene, and can send a
-  sound straight to a drum. Discobot only lets pages from its own address join when they are on its list
-  (`FIRST_PARTY_GUESTS`), and Struck is not on it: that is for Discobot's owner to decide.
+  sound straight to a drum. Add it from Discobot's Add Guest dialog, where it is on the list.
 
 ## How it works
 
