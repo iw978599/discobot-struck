@@ -15,7 +15,7 @@ export class Engine {
   ready(): Promise<void> {
     this.context ??= new AudioContext({ latencyHint: 'interactive' });
     const { context } = this;
-    void context.resume();
+    void context.resume().catch(() => undefined);
     return this.readying ??= (async () => {
       await context.audioWorklet.addModule(new URL('./struck.js', document.baseURI).href);
       this.node = new AudioWorkletNode(context, 'struck', { numberOfInputs: 0, numberOfOutputs: PARTS, outputChannelCount: Array(PARTS).fill(2) });

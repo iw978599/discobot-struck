@@ -16,13 +16,15 @@ test('plays from the object, the keys and the keyboard, and keeps what was made'
   page.on('request', request => { if (!/^(http:\/\/127\.0\.0\.1:4210|data:|blob:)/.test(request.url())) outside.push(request.url()); });
   const errors = await opened(page), shot = (name: string) => page.screenshot({ path: info.outputPath(`${info.project.name}-${name}.png`), fullPage: true });
   await shot('first');
-  const object = page.getByRole('button', { name: /^The object/ }), box = (await object.boundingBox())!;
+  const object = page.getByRole('button', { name: /^The object/ }); await object.scrollIntoViewIfNeeded();
+  const box = (await object.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.28, box.y + box.height * 0.5); await page.mouse.down(); await page.waitForTimeout(150); await page.mouse.up();
   await expect(page.locator('.slider', { hasText: 'Place' }).locator('output')).toHaveText(/^5\d% in$/);
   await page.getByRole('button', { name: 'Bell', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Bell', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Bow', exact: true }).click();
-  const key = page.getByRole('button', { name: 'E 4', exact: true }), at = (await key.boundingBox())!;
+  const key = page.getByRole('button', { name: 'E 4', exact: true }); await key.scrollIntoViewIfNeeded();
+  const at = (await key.boundingBox())!;
   await page.mouse.move(at.x + at.width / 2, at.y + at.height * 0.9); await page.mouse.down();
   await expect(key).toHaveClass(/down/); await page.waitForTimeout(500); await shot('bowed'); await page.mouse.up();
   await expect(key).not.toHaveClass(/down/);
